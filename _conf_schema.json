@@ -1,0 +1,99 @@
+{
+  "api_key": {
+    "type": "string",
+    "description": "Agnes AI API Key，从 platform.agnes-ai.com 获取",
+    "default": ""
+  },
+  "image_model": {
+    "type": "string",
+    "description": "图片生成模型",
+    "default": "agnes-image-2.1-flash",
+    "options": ["agnes-image-2.1-flash", "agnes-image-2.0-flash"],
+    "labels": ["Agnes Image 2.1 Flash（高清细节）", "Agnes Image 2.0 Flash（快速生成）"]
+  },
+  "video_model": {
+    "type": "string",
+    "description": "视频生成模型",
+    "default": "agnes-video-v2.0",
+    "options": ["agnes-video-v2.0"],
+    "labels": ["Agnes Video V2.0"]
+  },
+  "video_duration": {
+    "type": "string",
+    "description": "视频时长",
+    "default": "5",
+    "options": ["3", "5", "10", "18"],
+    "labels": ["3秒（快速短片）", "5秒（默认）", "10秒（中等长度）", "18秒（最长）"]
+  },
+  "image_size": {
+    "type": "string",
+    "description": "默认图片尺寸",
+    "default": "1024x1024",
+    "hint": "1024x1024, 1024x768, 768x1024, 1024x576, 576x1024"
+  },
+  "max_poll_wait": {
+    "type": "int",
+    "description": "视频生成轮询超时（秒）",
+    "default": 180,
+    "min": 30,
+    "max": 600
+  },
+  "auto_translate": {
+    "type": "bool",
+    "description": "中文提示词自动翻译成英文",
+    "default": true
+  },
+  "auto_optimize": {
+    "type": "bool",
+    "description": "生成前自动优化提示词",
+    "default": false
+  },
+  "optimize_level": {
+    "type": "string",
+    "description": "优化力度",
+    "default": "standard",
+    "options": ["light", "standard", "detailed"],
+    "labels": ["轻量级", "标准型", "细节丰富"]
+  },
+  "llm_model": {
+    "type": "string",
+    "description": "翻译/优化使用的模型名（留空=使用 Agnes 内置文本模型）",
+    "default": ""
+  },
+  "translate_prompt": {
+    "type": "text",
+    "description": "翻译 System Prompt，可设定角色（如\"你是一个专业的翻译官\"）",
+    "default": "You are a translator. Translate the following Chinese text to English. Keep it concise and natural. Only return the translation, no explanations."
+  },
+  "optimize_prompt_light": {
+    "type": "text",
+    "description": "轻量优化 System Prompt",
+    "default": "You are a prompt refiner. Slightly polish the given prompt with a few descriptive words. Keep it concise. Only return the enhanced prompt."
+  },
+  "optimize_prompt_standard": {
+    "type": "text",
+    "description": "标准优化 System Prompt",
+    "default": "You are a prompt engineer. Enhance the given prompt with details about composition, lighting, and style. Keep the original intent. Only return the enhanced prompt."
+  },
+  "optimize_prompt_detailed": {
+    "type": "text",
+    "description": "详细优化 System Prompt",
+    "default": "You are a master prompt designer. Enhance the given prompt from the dimensions of composition, lighting, color, atmosphere, and artistic style. Only return the enhanced prompt."
+  },
+  "proactive_enabled": {
+    "type": "bool",
+    "description": "主动分享开关：聊到日常生活话题时按概率生成图片（on_message 标记 → Agent 调用 ImageGenTool）",
+    "default": false
+  },
+  "proactive_probability": {
+    "type": "float",
+    "description": "主动分享触发概率",
+    "default": 0.3,
+    "slider": {"min": 0, "max": 1, "step": 0.05}
+  },
+  "proactive_keywords": {
+    "type": "text",
+    "description": "主动分享触发关键词（逗号分隔），覆盖食物/穿着/日常/宠物/风景/家居等",
+    "default": "吃,饭,菜,美食,早餐,午餐,晚餐,火锅,蛋糕,咖啡,水果,好吃,做饭,衣服,穿搭,逛街,散步,猫,狗,宠物,风景,旅行,海边,日落,日出,公园,花,雪,森林,星空,开心,幸福,美好,治愈"
+  }
+}

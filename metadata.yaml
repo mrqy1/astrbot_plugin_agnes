@@ -1,0 +1,7 @@
+name: astrbot_plugin_agnes
+display_name: Agnes AI 多模态生成（Agent）
+short_desc: Agent 模式生图/生视频/提示词优化，支持主动分享
+desc: 基于 Agnes AI API 的多模态生成插件。Agent 模式下通过 ImageGenTool/VideoGenTool 自然语言生图/生视频；手动命令 /draw /video /optimize 兜底；主动分享自动标记触发 Agent 生图。
+author: MRQY1
+version: 0.1.0
+repo: https://github.com/MRQY1/astrbot_plugin_agnes
