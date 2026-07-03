@@ -1,5 +1,7 @@
 # astrbot_plugin_agnes
 
+![Visitors](https://count.getloli.com/@astrbot_plugin_agnes?name=astrbot_plugin_agnes&theme=mincraft&padding=6&offset=0&align=top&scale=1&pixelated=1&darkmode=auto)
+
 基于 Agnes AI API 的多模态生成插件，为 AstrBot提供 Agent 模式下的图片生成、视频生成和提示词优化能力。
 
 ## 特性
